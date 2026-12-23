@@ -61,17 +61,17 @@ app.get("/chats/new",(req,res)=>{
     res.render("new.ejs");
 });
 
-app.post("/chats",(req,res)=>{
-    let {from,to,msg}=req.body;
-    let newChat=new Chat({
-        from:from,
-        to:to,
-        msg:msg,
-        created_at:new Date()
-    });
-    newChat.save().then(res=>{console.log("chats")}).catch(err=>{console.log});
+app.post("/chats", async (req, res) => {
+  try {
+    let { from, to, msg } = req.body;
+    await Chat.create({ from, to, msg, created_at: new Date() });
     res.redirect("/chats");
+  } catch (err) {
+    console.log(err);
+    res.status(400).send("Could not save chat");
+  }
 });
+
 app.listen(8080,()=>{
     console.log("APP IS LSITENIFN");
 });

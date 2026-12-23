@@ -15,12 +15,12 @@
     <div class="chat">
         <p>From : <%=chat.from%> </p>
         <div class="msg"><p><%= chat.msg %> </p>
-        <form method="GET" action="/chats/<%=chat._id%>">
+        <form method="GET" action="/chats/<%= chat._id %>/edit">
             <button class="edit">Edit</button>
         </form>
         <br/>
     <form method="POST" action="/chats/<%= chat.id %>?_method=DELETE">
-        <button class="edit">delete</button>
+        <button class="delete">Delete</button>
     </form></div>
         <p>Received by<%= chat.to %> </p>
         <hr/>
