@@ -48,7 +48,7 @@ app.delete("/chats/:id",async(req,res)=>{
 })
 
 app.get("/",(req,res)=>{
-    res.send("DONE");
+    res.redirect("/chats");
 });
 
 app.get("/chats",async (req,res)=>{
